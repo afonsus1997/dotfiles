@@ -88,6 +88,30 @@ default. The extensions come from distro packages, not from this repo:
 | `nemo-share` | Samba sharing on a folder's context menu |
 | `nemo-preview` | **spacebar quick-look**, the way macOS does it |
 | `nemo-seahorse` | GPG sign / encrypt / decrypt / verify / import |
+| `nemo-terminal` | a terminal pane inside the window that follows the folder |
+
+### nemo-terminal
+
+`F4` toggles a terminal pane in the Nemo window. Browse to a folder and the
+shell `cd`s there with you - and it works the other way too, configurably.
+
+| Setting | Default | Note |
+| --- | --- | --- |
+| `terminal-hotkey` | `F4` | |
+| `default-follow-mode` | `Terminal follows Nemo` | the other way is `Nemo follows terminal` |
+| `default-visible` | `true` | the pane is open in every new window; set false to make F4 opt-in |
+| `terminal-position` | `top` | or `bottom` |
+| `default-terminal-height` | `5` | lines - worth raising |
+| `terminal-shell` | `''` | empty means `$SHELL`, so zsh with your prompt and aliases |
+
+`nemo-terminal-prefs` opens a GUI for these, or set them under
+`org.nemo.extensions.nemo-terminal`. They're inside `/org/nemo/`, so
+`backup_cinnamon.sh` picks them up once you change one.
+
+It's a Python extension (`/usr/share/nemo-python/extensions/`), so it needs
+`nemo-python` - which is also the dependency for `nemo-media-columns`,
+`nemo-emblems`, `nemo-audio-tab`, `nemo-compare` and `nemo-repairer`, all in
+`extra` if you want them.
 
 `nemo-preview` isn't a Nemo extension - it registers the D-Bus service
 `org.nemo.Preview` and Nemo calls it when you press space. The others are
