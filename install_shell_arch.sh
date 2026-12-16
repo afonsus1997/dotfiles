@@ -46,11 +46,17 @@ info "Installing packages (pacman) - this also upgrades the system"
 sudo pacman -Syu --needed --noconfirm \
   zsh git curl tmux xclip fzf bat zsh-syntax-highlighting zoxide lsd \
   starship alacritty ttf-hack-nerd fontconfig \
-  time direnv git-delta lazygit tree ncdu trash-cli pkgfile
+  time direnv git-delta lazygit tree ncdu trash-cli pkgfile \
+  yazi 7zip ffmpeg poppler
 # time         GNU time; the timezsh() helper in .zshrc uses it when present
 # direnv       per-directory environments, hooked in .zshrc
 # git-delta    syntax-highlighted git diffs, wired up below
 # pkgfile      backs the command-not-found zsh plugin
+# yazi         terminal file manager, on Ctrl+O via the y() wrapper in .zshrc
+# 7zip/ffmpeg/poppler  yazi's preview backends for archives, video and PDFs.
+#              Image *previews* additionally need a terminal with an inline
+#              image protocol - alacritty has none, so install chafa for the
+#              ASCII fallback or use the kitty config in this repo.
 
 # tealdeer is the fast tldr client, but it *conflicts* with the python `tldr`
 # package - with --noconfirm pacman answers no to the replacement prompt and the

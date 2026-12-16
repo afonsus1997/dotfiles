@@ -48,6 +48,11 @@ if ! command -v delta >/dev/null; then
 fi
 command -v lazygit >/dev/null \
   || warn "lazygit isn't in apt; get it from github.com/jesseduffield/lazygit/releases"
+# yazi is on Ctrl+O via the y() wrapper in .zshrc; p7zip/ffmpeg/poppler-utils
+# are its preview backends.
+sudo apt install -y p7zip-full ffmpeg poppler-utils
+command -v yazi >/dev/null \
+  || warn "yazi isn't in apt; get it from github.com/sxyazi/yazi/releases (Ctrl+O needs it)"
 
 # zoxide and lsd are only in apt on newer Ubuntu releases; fall back otherwise.
 if ! command -v zoxide >/dev/null; then

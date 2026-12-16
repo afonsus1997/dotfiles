@@ -16,7 +16,7 @@ zsh-autocomplete for the completion menu, fzf and zoxide on top.
 | `Ctrl+T` | fzf file picker, pastes the path |
 | `Alt+C` | fzf directory picker, `cd`s into it |
 | `Ctrl+H` | zsh-autocomplete's menu of history lines matching what's typed so far |
-| `Ctrl+O` | open `ranger`, and `cd` to wherever you left it |
+| `Ctrl+O` | open `yazi`, and `cd` to wherever you left it (`q` to quit, `Q` to quit without cd) |
 | `↑` / `↓` | plain line-or-history - deliberately *not* the autocomplete menu |
 | `Alt+P` / `Alt+N` | history search backward / forward on the current prefix |
 | `→` | accept the grey autosuggestion |
@@ -59,8 +59,9 @@ zsh-autocomplete for the completion menu, fzf and zoxide on top.
 | `x <file>` | unpack anything (the `extract` plugin - more formats than the function below) |
 | `extract <file>` | the older hand-rolled version: tar.bz2/tar.gz/bz2/rar/gz/tar/tbz2/tgz/zip/Z/7z |
 | `copypath` / `copyfile <f>` | the cwd / a file's contents to the clipboard |
-| `ranger-cd` | ranger, then `cd` to the directory you exited in (this is `Ctrl+O`) |
-| `lfcd` | same idea with `lf` |
+| `y` | yazi, then `cd` to the directory you exited in - this is what `Ctrl+O` runs |
+| `ranger-cd` | the same with ranger, which `Ctrl+O` used to open |
+| `lfcd` | same idea with `lf`, if `lf` is installed |
 | `timezsh` | time 10 shell startups - use it after adding anything to `.zshrc` |
 | `sc-status`, `sc-restart`, … | `systemctl` shorthands, from the `systemd` plugin |
 | `pip3.7` | `python3.7 -m pip` |
@@ -127,7 +128,19 @@ direnv allow     # once per .envrc, and again after every edit
 
 `delta` (git diffs - the installers point `core.pager` at it), `lazygit`,
 `tldr`/tealdeer, `tree`, `ncdu`, `trash-cli` (`trash-put` instead of `rm`),
-`pkgfile` (backs `command-not-found`; the db comes from `sudo pkgfile --update`).
+`pkgfile` (backs `command-not-found`; the db comes from `sudo pkgfile --update`),
+`yazi` with `7zip`/`ffmpeg`/`poppler` behind its archive, video and PDF previews.
+
+Yazi's *image* previews need a terminal that implements an inline image
+protocol. Alacritty implements none - not Kitty's graphics protocol, not Sixel -
+so images show as nothing. `chafa` gives a blocky ASCII fallback that works
+anywhere; the real fix is a terminal that supports the protocol, e.g. the kitty
+config in this repo. Either way, because `Super+Return` starts tmux, tmux has to
+be told to let the escape sequences through:
+
+```tmux
+set -g allow-passthrough on
+```
 
 On the desktop side: `copyq` for clipboard history (autostarted from
 `home/.config/autostart/copyq.desktop`, tray icon, `copyq toggle` opens it),

@@ -236,7 +236,21 @@ function ranger-cd() {
 }
 
 
-bindkey -s '^o' 'ranger-cd\n'
+# Yazi, and cd to wherever it was left. `command cat` because cat is aliased to
+# bat further down, and bat would mangle a one-line path file.
+y() {
+  local tmp cwd
+  tmp="$(mktemp -t yazi-cwd.XXXXXX)"
+  yazi "$@" --cwd-file="$tmp"
+  if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
+}
+
+# Ctrl+O used to open ranger-cd; yazi is the faster successor and does the same
+# cd-on-exit trick. ranger and ranger-cd are both still installed if wanted.
+bindkey -s '^o' 'y\n'
 
 # Time 10 interactive startups. GNU time is the `time` package on Arch and
 # isn't installed by default, so fall back to the zsh builtin.
