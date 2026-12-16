@@ -20,6 +20,9 @@ zsh-autocomplete for the completion menu, fzf and zoxide on top.
 | `↑` / `↓` | plain line-or-history - deliberately *not* the autocomplete menu |
 | `Alt+P` / `Alt+N` | history search backward / forward on the current prefix |
 | `→` | accept the grey autosuggestion |
+| `Esc` `Esc` | prepend `sudo` to the last command (or the current line) |
+| `Alt+←` / `Alt+→` | back / forward through directory history |
+| `Alt+↑` | `cd ..` |
 
 ## Commands that aren't what they say
 
@@ -31,6 +34,7 @@ zsh-autocomplete for the completion menu, fzf and zoxide on top.
 | `cd` | `z` (zoxide) - `ccd` is the builtin; `zi` picks interactively |
 | `vim`, `nv` | `nvim` |
 | `make` | `remake` |
+| `update` | `yay -Syu`, or pacman/apt depending on the machine |
 
 ## Aliases
 
@@ -52,10 +56,13 @@ zsh-autocomplete for the completion menu, fzf and zoxide on top.
 
 | Function | Does |
 | --- | --- |
-| `extract <file>` | unpack any of tar.bz2/tar.gz/bz2/rar/gz/tar/tbz2/tgz/zip/Z/7z |
+| `x <file>` | unpack anything (the `extract` plugin - more formats than the function below) |
+| `extract <file>` | the older hand-rolled version: tar.bz2/tar.gz/bz2/rar/gz/tar/tbz2/tgz/zip/Z/7z |
+| `copypath` / `copyfile <f>` | the cwd / a file's contents to the clipboard |
 | `ranger-cd` | ranger, then `cd` to the directory you exited in (this is `Ctrl+O`) |
 | `lfcd` | same idea with `lf` |
 | `timezsh` | time 10 shell startups - use it after adding anything to `.zshrc` |
+| `sc-status`, `sc-restart`, … | `systemctl` shorthands, from the `systemd` plugin |
 | `pip3.7` | `python3.7 -m pip` |
 
 ## Work aliases
@@ -89,9 +96,38 @@ Left is the directory and `❯` (red `✖` on a non-zero exit, `#` as root). Rig
 the command duration when it ran over 2s, then `user@ip` and the git branch. The
 hostname and local IP show even outside SSH.
 
+## History
+
+`HISTSIZE` and `SAVEHIST` are both 100000, in `~/.zsh_history`, shared live
+between every open shell, with duplicates collapsed to their newest entry.
+
+A command typed with a leading space isn't recorded (`hist_ignore_space`), and
+`hist_verify` means a `!!` or `!$` expansion is put on the line for you to look
+at rather than run straight away.
+
+## direnv
+
+Installed and hooked in. Drop an `.envrc` in a project root and it's sourced on
+`cd` into the directory and unsourced on the way out - which is what the
+`srcvivado`, `hdl-oss` and `LM_LICENSE_FILE` lines in `.zshrc` are doing by
+hand:
+
+```sh
+echo 'source /media/Dados/Xilinx_vers/2023_2/Vivado/2023.2/settings64.sh' > .envrc
+direnv allow     # once per .envrc, and again after every edit
+```
+
+## Other tools the installers set up
+
+`delta` (git diffs - the installers point `core.pager` at it), `lazygit`,
+`tldr`/tealdeer, `tree`, `ncdu`, `trash-cli` (`trash-put` instead of `rm`),
+`pkgfile` (backs `command-not-found`; the db comes from `sudo pkgfile --update`).
+
 ## Plugins
 
-oh-my-zsh: `git`, `zsh-autosuggestions`, `vscode`, `colored-man-pages`.
+oh-my-zsh: `git`, `zsh-autosuggestions`, `vscode`, `colored-man-pages`, `sudo`,
+`dirhistory`, `copypath`, `copyfile`, `extract`, `command-not-found`,
+`archlinux`, `systemd`, `safe-paste`.
 Separately: `zsh-syntax-highlighting` (from the system package - the `.zshrc`
 checks both the Debian and Arch paths), `zsh-autocomplete` (vendored under
 `$ZSH/others/`), `fzf`, `zoxide`, `starship`.

@@ -22,6 +22,8 @@ Installing any of it is in the [top-level README](../README.md).
 | `Super+Arrow` | snaps the window in Cinnamon, moves focus in i3 |
 | `Super+p` | moves the *window* in Cinnamon, the whole *workspace* in i3 |
 | `cd`, `cat`, `ls` | aliased to `z`, `batcat`, `lsd` - `ccd`, `ccat`, `/bin/ls` for the originals |
+| `Esc` `Esc` | prepends `sudo` to the command you just ran |
+| `Ctrl+k` then `Ctrl+r` | restore the saved tmux sessions by hand (it's automatic on server start) |
 
 ## Same key, both sessions
 
