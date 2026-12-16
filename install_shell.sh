@@ -39,7 +39,15 @@ clone_or_update() {
 ############# PACKAGES #############
 info "Installing packages (apt)"
 sudo apt update
-sudo apt install -y zsh git curl tmux xclip fzf bat zsh-syntax-highlighting
+sudo apt install -y zsh git curl tmux xclip fzf bat zsh-syntax-highlighting \
+  time direnv git-delta tree ncdu trash-cli
+# Same extras as install_shell_arch.sh. git-delta is only in apt on newer
+# releases; lazygit and tealdeer aren't packaged at all, hence the fallbacks.
+if ! command -v delta >/dev/null; then
+  warn "git-delta isn't in apt on this release; get it from github.com/dandavison/delta/releases"
+fi
+command -v lazygit >/dev/null \
+  || warn "lazygit isn't in apt; get it from github.com/jesseduffield/lazygit/releases"
 
 # zoxide and lsd are only in apt on newer Ubuntu releases; fall back otherwise.
 if ! command -v zoxide >/dev/null; then
@@ -54,6 +62,16 @@ fi
 mkdir -p "$HOME/.local/bin"
 if command -v batcat >/dev/null && [ ! -e "$HOME/.local/bin/bat" ]; then
   ln -s "$(command -v batcat)" "$HOME/.local/bin/bat"
+fi
+
+# delta is only worth installing if git is told to use it. Left alone if the
+# pager has already been set to something.
+if command -v delta >/dev/null && [ -z "$(git config --global core.pager || true)" ]; then
+  info "Pointing git at delta"
+  git config --global core.pager delta
+  git config --global interactive.diffFilter 'delta --color-only'
+  git config --global delta.navigate true
+  git config --global merge.conflictstyle zdiff3
 fi
 
 ############# OH MY ZSH #############

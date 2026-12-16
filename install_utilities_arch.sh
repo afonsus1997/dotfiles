@@ -7,7 +7,22 @@ command -v pacman >/dev/null || { echo "This script is for Arch-based distros; u
 # polkit-gnome replaces policykit-1-gnome; openssl replaces libssl-dev (Arch
 # ships headers with the library). i3blocks-contrib scripts need the rest.
 sudo pacman -Syu --needed --noconfirm \
-  polkit polkit-gnome flameshot bat zsh fzf ranger openssl tmux git i3blocks lsd
+  polkit polkit-gnome flameshot bat zsh fzf ranger openssl tmux git i3blocks lsd \
+  copyq nemo-image-converter nemo-share fastfetch
+# copyq                 clipboard history - Cinnamon has none of its own, and
+#                       the i3 config's clipit autostart isn't packaged on Arch
+# nemo-image-converter  resize/rotate from Nemo's context menu
+# nemo-share            Samba sharing from Nemo's context menu
+# fastfetch             neofetch is unmaintained upstream; same output, maintained
+
+# AUR, so pacman can't do it: nemo-preview is spacebar quick-look for Nemo and
+# nemo-seahorse adds GPG sign/encrypt to its context menu.
+if command -v yay >/dev/null; then
+  yay -S --needed --noconfirm nemo-preview nemo-seahorse \
+    || echo "[!] AUR build failed; skip or build nemo-preview/nemo-seahorse by hand"
+else
+  echo "[!] No AUR helper; skipping nemo-preview and nemo-seahorse"
+fi
 
 #sudo pacman -S --needed wezterm
 # sudo pacman -S --needed kitty

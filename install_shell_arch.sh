@@ -45,7 +45,13 @@ clone_or_update() {
 info "Installing packages (pacman) - this also upgrades the system"
 sudo pacman -Syu --needed --noconfirm \
   zsh git curl tmux xclip fzf bat zsh-syntax-highlighting zoxide lsd \
-  starship alacritty ttf-hack-nerd fontconfig
+  starship alacritty ttf-hack-nerd fontconfig \
+  time direnv git-delta lazygit tree ncdu trash-cli tealdeer pkgfile
+# time         GNU time; the timezsh() helper in .zshrc uses it when present
+# direnv       per-directory environments, hooked in .zshrc
+# git-delta    syntax-highlighted git diffs, wired up below
+# tealdeer     the `tldr` client; needs `tldr --update` once
+# pkgfile      backs the command-not-found zsh plugin
 
 # Arch names the bat binary "bat"; .zshrc aliases cat to "batcat" (the Debian
 # name), so give it one.
@@ -63,6 +69,25 @@ if [ ! -e "$HOME/.fzf.zsh" ] && [ -d /usr/share/fzf ]; then
     echo "[ -f /usr/share/fzf/key-bindings.zsh ] && source /usr/share/fzf/key-bindings.zsh"
   } > "$HOME/.fzf.zsh"
   echo "Installed $HOME/.fzf.zsh"
+fi
+
+# One-time database builds for the tools above, skipped if already done.
+if command -v pkgfile >/dev/null && [ -z "$(ls -A /var/cache/pkgfile 2>/dev/null)" ]; then
+  info "Building the pkgfile database (command-not-found)"
+  sudo pkgfile --update || warn "pkgfile --update failed; command-not-found won't suggest packages"
+fi
+if command -v tldr >/dev/null && [ ! -d "$HOME/.cache/tealdeer" ]; then
+  tldr --update >/dev/null 2>&1 || warn "tldr --update failed"
+fi
+
+# delta is only worth installing if git is told to use it. Left alone if the
+# pager has already been set to something.
+if command -v delta >/dev/null && [ -z "$(git config --global core.pager || true)" ]; then
+  info "Pointing git at delta"
+  git config --global core.pager delta
+  git config --global interactive.diffFilter 'delta --color-only'
+  git config --global delta.navigate true
+  git config --global merge.conflictstyle zdiff3
 fi
 
 ############# OH MY ZSH #############

@@ -76,7 +76,19 @@ autoload zcalc
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions vscode colored-man-pages)
+# All of these ship with oh-my-zsh - nothing to install.
+#   sudo              Esc Esc prepends sudo to the last command
+#   dirhistory        Alt+Left/Right through directory history, Alt+Up for ..
+#   copypath/copyfile the cwd / a file's contents to the clipboard
+#   extract           `x <archive>` for any format (the extract() below predates it)
+#   command-not-found suggests the package for an unknown command; on Arch it
+#                     needs pkgfile and a populated db (sudo pkgfile --update)
+#   archlinux         pacman/yay aliases, no-ops off Arch
+#   systemd           sc-* aliases (sc-restart, sc-status, …)
+#   safe-paste        a multi-line paste doesn't run before you press Enter
+plugins=(git zsh-autosuggestions vscode colored-man-pages
+         sudo dirhistory copypath copyfile extract command-not-found
+         archlinux systemd safe-paste)
 #disabled: zsh-syntax-highlighting
 
 # zsh-syntax-highlighting must load before zsh-autocomplete, or it warns about
@@ -178,6 +190,8 @@ export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quo
 ### Functions
 
 
+# Superseded by the `extract` plugin's `x` command, kept because the muscle
+# memory is older than the plugin.
 extract () {
    if [ -f $1 ] ; then
        case $1 in
@@ -375,6 +389,10 @@ if [ -d $HOME/go/bin ] ; then
 fi
 
 eval "$(starship init zsh)"
+
+# Per-directory environments: an .envrc in a project root replaces having to
+# remember srcvivado / hdl-oss / the LM_LICENSE_FILE exports by hand.
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"
 
 alias hdl-oss='source /media/Dados/oss-cad-suite/environment'
 
