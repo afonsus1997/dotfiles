@@ -12,14 +12,34 @@ mkdir -p "$OUT"
 
 warn() { printf '\033[1;33m[!] %s\033[0m\n' "$*"; }
 
+# `dconf dump` cannot round-trip comments, so writing straight over a dump that
+# has been commented by hand silently deletes the explanations. Write to
+# <file>.new instead and leave the merge to a human.
+write_dump() {
+  local dest="$1" tmp="$2"
+  if [ -s "$dest" ] && grep -q '^#' "$dest"; then
+    mv "$tmp" "$dest.new"
+    warn "$(basename "$dest") has hand-written comments; wrote $(basename "$dest").new instead"
+    warn "  merge it with:  diff -u $dest $dest.new"
+  else
+    mv "$tmp" "$dest"
+    echo "Wrote cinnamon/$(basename "$dest")"
+  fi
+}
+
 # Drop the auto-detected night-light location; it's machine/location specific.
 # sed, not grep -v: grep exits 1 when it filters everything, which under
 # "set -o pipefail" would abort the whole backup without a word.
-dconf dump /org/cinnamon/ | sed '/^night-light-last-coordinates=/d' > "$OUT/cinnamon.dconf"
-echo "Wrote cinnamon/cinnamon.dconf"
+dconf dump /org/cinnamon/ | sed '/^night-light-last-coordinates=/d' > "$OUT/.cinnamon.dconf.tmp"
+write_dump "$OUT/cinnamon.dconf" "$OUT/.cinnamon.dconf.tmp"
 
-dconf dump /org/nemo/ > "$OUT/nemo.dconf"
-echo "Wrote cinnamon/nemo.dconf"
+# [window-state] is the last window's geometry, which tabs were open and which
+# sidebar sections were expanded. Restoring that on another machine puts a Nemo
+# window at coordinates for a monitor that may not exist, so drop the section.
+dconf dump /org/nemo/ \
+  | awk '/^\[/ { skip = ($0 == "[window-state]") } !skip' \
+  | awk 'NF || p { print; p = NF }' > "$OUT/.nemo.dconf.tmp"
+write_dump "$OUT/nemo.dconf" "$OUT/.nemo.dconf.tmp"
 
 # Spices are downloaded at install time, so only record their names - and only
 # the ones actually on a panel/desktop, because recording everything installed

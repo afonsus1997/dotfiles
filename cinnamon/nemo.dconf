@@ -1,0 +1,23 @@
+# Nemo (file manager) preferences, loaded by install_cinnamon{,_arch}.sh.
+# Written by backup_cinnamon.sh - which, because this file has comments, writes
+# nemo.dconf.new on later runs rather than deleting them. Merge by hand.
+#
+# [window-state] is deliberately absent: it's the last window's geometry, open
+# tabs and expanded sidebar sections, and restoring coordinates from one machine
+# onto another puts the window off-screen. backup_cinnamon.sh strips it.
+
+[preferences]
+show-hidden-files=true
+# Default is 1048576 - one mebibyte - so any photo off a phone or camera showed
+# no thumbnail at all. 64 MiB covers those without trying to thumbnail video-
+# sized files.
+thumbnail-limit=uint64 67108864
+
+[search]
+search-reverse-sort=false
+search-sort-column='name'
+
+# Plugins are left at their defaults, which is "everything enabled":
+# org.nemo.plugins disabled-extensions/disabled-actions/disabled-scripts are all
+# empty lists. The extensions themselves come from the distro packages that
+# install_utilities_{arch,ubuntu}.sh installs, not from here.

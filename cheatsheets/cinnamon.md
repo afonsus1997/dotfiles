@@ -66,6 +66,37 @@ layout switch, the shifted symbol is what Cinnamon's keyboard GUI writes.
 `~/.local/bin/cinnamon-toggle-panels`. Cinnamon's own screenshot bindings are
 cleared so `Print` reaches flameshot; `Shift+Print` and `Alt+Print` still work.
 
+## Nemo
+
+Preferences live in `cinnamon/nemo.dconf`, loaded by the same installer as
+`cinnamon.dconf`. Only a handful of keys are tracked; everything else is left at
+Cinnamon's defaults.
+
+| Key | Why |
+| --- | --- |
+| `show-hidden-files=true` | `Ctrl+H` toggles it per-window anyway |
+| `thumbnail-limit=64 MiB` | the default is **1 MiB**, so anything off a phone or camera showed no thumbnail |
+
+Plugins are all enabled - `disabled-extensions`, `disabled-actions` and
+`disabled-scripts` under `org.nemo.plugins` are empty lists, which is the
+default. The extensions come from distro packages, not from this repo:
+
+| Package | Adds |
+| --- | --- |
+| `nemo-fileroller` | compress / extract in the context menu |
+| `nemo-image-converter` | resize and rotate images in place |
+| `nemo-share` | Samba sharing on a folder's context menu |
+| `nemo-preview` | **spacebar quick-look**, the way macOS does it |
+| `nemo-seahorse` | GPG sign / encrypt / decrypt / verify / import |
+
+`nemo-preview` isn't a Nemo extension - it registers the D-Bus service
+`org.nemo.Preview` and Nemo calls it when you press space. The others are
+`.so`s in `/usr/lib/nemo/extensions-3.0/`, and nemo-seahorse drops five
+`.nemo_action` files in `/usr/share/nemo/actions/`. A newly installed extension
+needs `nemo -q` (or a logout) before a running Nemo picks it up.
+
+Toggle any of them in **Nemo → Edit → Plugins**.
+
 ## Clipboard history
 
 Cinnamon has none built in, so `copyq` is installed and autostarted (its tray

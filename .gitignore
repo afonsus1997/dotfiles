@@ -1,0 +1,3 @@
+# dconf dumps written when the committed file has hand-written comments;
+# merge them by hand, do not commit them.
+*.dconf.new
