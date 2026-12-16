@@ -432,8 +432,27 @@ bindkey -a \
     "?"     .vi-history-search-forward \
     #
 
-bindkey '^H' history-search-menu
-zstyle ':autocomplete:history-search:*' list-lines all
+# Ctrl+H: zsh-autocomplete's menu of history lines matching what's typed so far.
+# This used to name the widget history-search-menu, which zsh-autocomplete has
+# since renamed - the name is gone from both `zle -la` and its source. bindkey
+# accepts a name for a widget that doesn't exist and only fails when the key is
+# actually pressed:
+#   No such widget `history-search-menu'
+# so the binding had been dead for a while without saying so. The wrapper keeps
+# the next rename from turning into an error message again, and matters beyond
+# this: Ctrl+H is what some terminals send for Backspace, and the embedded
+# nemo-terminal pane doesn't initialise zsh-autocomplete at all.
+_am_history_search_menu() {
+  if zle -la history-search-backward >/dev/null 2>&1; then
+    zle history-search-backward
+  else
+    zle history-incremental-search-backward
+  fi
+}
+zle -N _am_history_search_menu
+bindkey '^H' _am_history_search_menu
+# The zstyle context was renamed along with the widget (CONFIGURATION.md).
+zstyle ':autocomplete:history-search-backward:*' list-lines all
 
 #add fzf search
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh

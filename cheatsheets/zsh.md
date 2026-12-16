@@ -15,7 +15,7 @@ zsh-autocomplete for the completion menu, fzf and zoxide on top.
 | `Ctrl+R` | fzf history search |
 | `Ctrl+T` | fzf file picker, pastes the path |
 | `Alt+C` | fzf directory picker, `cd`s into it |
-| `Ctrl+H` | history-search menu for what's typed so far, all matches listed |
+| `Ctrl+H` | zsh-autocomplete's menu of history lines matching what's typed so far |
 | `Ctrl+O` | open `ranger`, and `cd` to wherever you left it |
 | `↑` / `↓` | plain line-or-history - deliberately *not* the autocomplete menu |
 | `Alt+P` / `Alt+N` | history search backward / forward on the current prefix |
@@ -95,6 +95,12 @@ Starship, configured in `home/.config/starship.toml`:
 Left is the directory and `❯` (red `✖` on a non-zero exit, `#` as root). Right is
 the command duration when it ran over 2s, then `user@ip` and the git branch. The
 hostname and local IP show even outside SSH.
+
+Ctrl+H goes through a wrapper widget rather than binding zsh-autocomplete's
+widget by name. `bindkey` accepts a name for a widget that doesn't exist and
+only fails when the key is pressed - `No such widget ...` - so a rename upstream
+leaves a binding that looks fine until you use it. That had already happened
+once: the widget was `history-search-menu`, it's `history-search-backward` now.
 
 ## History
 
