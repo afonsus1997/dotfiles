@@ -27,7 +27,7 @@ they overwrite is backed up to `~/.dotfiles_backup/<timestamp>/`.
 | Path | What it is |
 | --- | --- |
 | `home/` | Files that get copied into `$HOME` (`.zshrc`, `.tmux.conf`, `.wezterm.lua`, `.config/…`, the `AM` oh-my-zsh theme) |
-| `cinnamon/` | Cinnamon settings (`cinnamon.dconf`) and the list of applets/extensions/themes to download (`spices.txt`) |
+| `cinnamon/` | Cinnamon settings (`cinnamon.dconf`, `nemo.dconf`), the list of applets/extensions/themes to download (`spices.txt`), and `adapt_to_machine.sh` |
 | `install_shell.sh` / `install_shell_arch.sh` | Main installer for the shell/terminal setup (see below) |
 | `install_cinnamon.sh` / `install_cinnamon_arch.sh` | Restores the Cinnamon desktop setup |
 | `install_configs.sh` | Older script: copies **everything** in `home/` into `$HOME` (including i3 configs) and installs oh-my-zsh + starship; works on both distros |
@@ -82,6 +82,23 @@ On Arch the Yaru icons (`yaru-icon-theme`) and Bibata cursors
 `paru` or `pikaur` if one is installed, and otherwise falls back to
 `git clone` + `makepkg -si` (which needs `base-devel`).
 
+Run `install_shell.sh` first - the Super+Return keybinding and the Cinnamon
+"open terminal" action both point at alacritty.
+
+#### `cinnamon/adapt_to_machine.sh`
+
+A dconf dump hardcodes the machine it came from, so both installers run this
+afterwards (it's safe to run on its own, e.g. after plugging in a monitor):
+
+- **Panels.** `cinnamon.dconf` pins panel 3 to monitor 1. On a machine with
+  fewer monitors that panel - and every applet on it - would silently not
+  appear, so panels without a monitor are dropped.
+- **Wallpaper.** The dump points at a Linux Mint wallpaper that doesn't exist
+  elsewhere. Put yours in `cinnamon/wallpaper.jpg` (any extension) and it gets
+  copied to `~/.local/share/backgrounds/` and used; otherwise the current one
+  is kept if the file is there, or the first wallpaper in `/usr/share` is used
+  as a fallback.
+
 ### Extra utilities — `install_utilities_ubuntu.sh` / `install_utilities_arch.sh`
 
 ```sh
@@ -114,6 +131,12 @@ all of `home/`). Also install:
 git add -A && git commit -m "Update configs"
 ```
 
+`backup_cinnamon.sh` records only the spices that are actually enabled - it
+warns about installed-but-disabled ones instead of adding them to
+`spices.txt`, so a fresh install doesn't download spices that never show up.
+It also drops the night-light coordinates and the weather applet's location
+before writing, since both are personal to one machine.
+
 ## Troubleshooting
 
 **`no such file or directory: ~/.oh-my-zsh/oh-my-zsh.sh`.** `~/.oh-my-zsh`
@@ -130,6 +153,19 @@ with `sudo pacman -S cinnamon` first.
 **`xset: unable to open display ""` over SSH.** This comes from an older
 `.zshrc`. The current one only runs `xset` when `$DISPLAY` is set. Re-run
 `./install_shell.sh` to pick it up.
+
+**Super+Left/Right, Shift+Alt+Tab or Super+Shift+6 do nothing.** You're on an
+older `cinnamon.dconf`. Cinnamon arranges workspaces in a single row, so
+`switch-to-workspace-up`/`down` are no-ops - the keys are
+`switch-to-workspace-left`/`right`; `<Super>Right` used to sit on
+`switch-windows-backward`, which took `<Shift><Alt>Tab`'s place; and
+`move-to-workspace-6` used `dead_circumflex`, which isn't on the `us` layout
+(`Shift+6` is `asciicircum`). Re-run `./install_cinnamon.sh`.
+
+**Only 9 workspaces, so `<Super>0` is unbound.** The workspace-10 bindings are
+cleared on purpose. If you want a 10th, set `num-workspaces=10` under
+`[desktop/wm/preferences]` and restore
+`switch-to-workspace-10=['<Super>0']`.
 
 **Machine-specific bits in `.zshrc`.** Some aliases and `PATH` entries point
 at tools that only exist on my main machine (Vivado, Libero, `/media/Dados/…`,

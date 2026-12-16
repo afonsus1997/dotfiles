@@ -26,8 +26,8 @@ quit-time-delay=60
 exec='gnome-calculator'
 
 [desktop/applications/terminal]
-exec='gnome-terminal'
-exec-arg='--'
+exec='alacritty'
+exec-arg='-e'
 
 [desktop/background]
 picture-options='zoom'
@@ -74,21 +74,27 @@ name='rofi2'
 
 [desktop/keybindings/wm]
 close=['<Alt>F4', '<Shift><Super>q']
+# Shifted digits on the 'us' layout (see desktop/input-sources). Only
+# num-workspaces (9) exist, so the stock workspace-10 bindings are cleared
+# rather than left pointing at a workspace that isn't there.
+move-to-workspace-10=@as []
+switch-to-workspace-10=@as []
 move-to-workspace-1=['<Shift><Super>exclam']
-move-to-workspace-10=['<Shift><Super>parenright']
 move-to-workspace-2=['<Shift><Super>at']
 move-to-workspace-3=['<Shift><Super>numbersign']
 move-to-workspace-4=['<Shift><Super>dollar']
 move-to-workspace-5=['<Shift><Super>percent']
-move-to-workspace-6=['<Shift><Super>dead_circumflex']
+move-to-workspace-6=['<Shift><Super>asciicircum']
 move-to-workspace-7=['<Shift><Super>ampersand']
 move-to-workspace-8=['<Shift><Super>asterisk']
 move-to-workspace-9=['<Shift><Super>parenleft']
-push-tile-left=@as []
-push-tile-right=@as []
+# Super+Left/Right switch workspaces, so tiling moves to Shift+Super+Left/Right
+# (Super+Up/Down keep their defaults).
+push-tile-left=['<Shift><Super>Left']
+push-tile-right=['<Shift><Super>Right']
+# <Super>d is rofi
 show-desktop=@as []
 switch-to-workspace-1=['<Super>1']
-switch-to-workspace-10=['<Super>0']
 switch-to-workspace-2=['<Super>2']
 switch-to-workspace-3=['<Super>3']
 switch-to-workspace-4=['<Super>4']
@@ -97,9 +103,14 @@ switch-to-workspace-6=['<Super>6']
 switch-to-workspace-7=['<Super>7']
 switch-to-workspace-8=['<Super>8']
 switch-to-workspace-9=['<Super>9']
-switch-to-workspace-down=['<Super>Left']
+# Cinnamon lays workspaces out in a single row: left/right, not up/down
+# (switch-to-workspace-down is cleared explicitly because dconf load only sets
+# the keys in this file, it doesn't reset the ones left out).
+switch-to-workspace-down=@as []
+switch-to-workspace-left=['<Super>Left']
+switch-to-workspace-right=['<Super>Right']
 switch-windows=['<Alt>Tab']
-switch-windows-backward=['<Super>Right']
+switch-windows-backward=['<Shift><Alt>Tab']
 
 [desktop/media-handling]
 autorun-never=false

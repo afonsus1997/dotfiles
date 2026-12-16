@@ -20,8 +20,9 @@ command -v cinnamon >/dev/null || { echo "Cinnamon isn't installed; aborting."; 
 
 ############# PACKAGES #############
 info "Installing packages (pacman) - this also upgrades the system"
-# rofi: used by the custom keybindings. nemo: the file manager the keybindings open.
-sudo pacman -Syu --needed --noconfirm curl unzip dconf rofi nemo
+# rofi: used by the custom keybindings. nemo: the file manager the keybindings
+# open. gnome-calculator: what the calculator key launches.
+sudo pacman -Syu --needed --noconfirm curl unzip dconf rofi nemo gnome-calculator
 
 # The themes the settings reference only live in the AUR. Use whatever helper is
 # around, otherwise build them with makepkg.
@@ -103,5 +104,15 @@ mkdir -p "$BACKUP_DIR"
 dconf dump /org/cinnamon/ > "$BACKUP_DIR/cinnamon.dconf"
 warn "Backed up current settings -> $BACKUP_DIR/cinnamon.dconf"
 dconf load /org/cinnamon/ < "$DOTFILES/cinnamon/cinnamon.dconf"
+
+# Nemo preferences, if backup_cinnamon.sh has recorded them yet.
+if [ -f "$DOTFILES/cinnamon/nemo.dconf" ]; then
+  dconf dump /org/nemo/ > "$BACKUP_DIR/nemo.dconf"
+  dconf load /org/nemo/ < "$DOTFILES/cinnamon/nemo.dconf"
+  echo "Loaded Nemo preferences"
+fi
+
+# The dump hardcodes this machine's monitors and wallpaper; fix those up.
+bash "$DOTFILES/cinnamon/adapt_to_machine.sh"
 
 info "Done! Restart Cinnamon (Ctrl+Alt+Esc) or log out and back in to apply everything."

@@ -20,8 +20,8 @@ command -v cinnamon >/dev/null || { echo "Cinnamon isn't installed; aborting."; 
 info "Installing packages (apt)"
 sudo apt update
 # yaru-theme-icon: icon theme; mint-cursor-themes: Bibata cursors.
-# rofi: used by the custom keybindings.
-sudo apt install -y curl unzip dconf-cli yaru-theme-icon rofi
+# rofi: used by the custom keybindings; gnome-calculator: the calculator key.
+sudo apt install -y curl unzip dconf-cli yaru-theme-icon rofi gnome-calculator
 sudo apt install -y mint-cursor-themes 2>/dev/null \
   || warn "mint-cursor-themes not available (not Linux Mint?); cursor theme won't be found"
 
@@ -73,5 +73,15 @@ mkdir -p "$BACKUP_DIR"
 dconf dump /org/cinnamon/ > "$BACKUP_DIR/cinnamon.dconf"
 warn "Backed up current settings -> $BACKUP_DIR/cinnamon.dconf"
 dconf load /org/cinnamon/ < "$DOTFILES/cinnamon/cinnamon.dconf"
+
+# Nemo preferences, if backup_cinnamon.sh has recorded them yet.
+if [ -f "$DOTFILES/cinnamon/nemo.dconf" ]; then
+  dconf dump /org/nemo/ > "$BACKUP_DIR/nemo.dconf"
+  dconf load /org/nemo/ < "$DOTFILES/cinnamon/nemo.dconf"
+  echo "Loaded Nemo preferences"
+fi
+
+# The dump hardcodes this machine's monitors and wallpaper; fix those up.
+bash "$DOTFILES/cinnamon/adapt_to_machine.sh"
 
 info "Done! Restart Cinnamon (Ctrl+Alt+Esc) or log out and back in to apply everything."

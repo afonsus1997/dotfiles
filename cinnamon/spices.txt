@@ -1,12 +1,8 @@
 # <type> <uuid>, downloaded from cinnamon-spices.linuxmint.com by install_cinnamon.sh
-applets betterlock
-applets Cinnamenu@json
-applets force-quit@cinnamon.org
-applets hwmonitor@sylfurd
+# Only spices that cinnamon.dconf actually enables - backup_cinnamon.sh warns
+# about installed-but-disabled ones instead of recording them.
 applets vboxlauncher@mockturtl
 applets weather@mockturtl
 extensions cinnamon-maximus@fmete
-extensions gTile@shuairan
-extensions workspace-scroller@ori
 themes Adara-Dark
 themes CBlack
