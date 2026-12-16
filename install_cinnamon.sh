@@ -21,7 +21,10 @@ info "Installing packages (apt)"
 sudo apt update
 # yaru-theme-icon: icon theme; mint-cursor-themes: Bibata cursors.
 # rofi: used by the custom keybindings; gnome-calculator: the calculator key.
-sudo apt install -y curl unzip dconf-cli yaru-theme-icon rofi gnome-calculator
+# flameshot (Print), x11-utils (xkill) and pavucontrol back the i3-style
+# keybindings in cinnamon.dconf.
+sudo apt install -y curl unzip dconf-cli yaru-theme-icon rofi gnome-calculator \
+  flameshot x11-utils pavucontrol
 sudo apt install -y mint-cursor-themes 2>/dev/null \
   || warn "mint-cursor-themes not available (not Linux Mint?); cursor theme won't be found"
 
@@ -67,6 +70,11 @@ cp -r "$DOTFILES/home/.config/cinnamon/spices/." "$SPICES_CFG/"
 
 mkdir -p "$HOME/.icons/default"
 cp "$DOTFILES/home/.icons/default/index.theme" "$HOME/.icons/default/"
+
+# Super+b in cinnamon.dconf calls this (i3's "bar mode toggle")
+mkdir -p "$HOME/.local/bin"
+cp "$DOTFILES/cinnamon/toggle-panels.sh" "$HOME/.local/bin/cinnamon-toggle-panels"
+chmod +x "$HOME/.local/bin/cinnamon-toggle-panels"
 
 info "Loading Cinnamon settings (dconf)"
 mkdir -p "$BACKUP_DIR"

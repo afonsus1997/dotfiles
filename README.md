@@ -27,7 +27,7 @@ they overwrite is backed up to `~/.dotfiles_backup/<timestamp>/`.
 | Path | What it is |
 | --- | --- |
 | `home/` | Files that get copied into `$HOME` (`.zshrc`, `.tmux.conf`, `.wezterm.lua`, `.config/…`, the `AM` oh-my-zsh theme) |
-| `cinnamon/` | Cinnamon settings (`cinnamon.dconf`, `nemo.dconf`), the list of applets/extensions/themes to download (`spices.txt`), and `adapt_to_machine.sh` |
+| `cinnamon/` | Cinnamon settings (`cinnamon.dconf`, `nemo.dconf`), the list of applets/extensions/themes to download (`spices.txt`), `adapt_to_machine.sh` and `toggle-panels.sh` |
 | `install_shell.sh` / `install_shell_arch.sh` | Main installer for the shell/terminal setup (see below) |
 | `install_cinnamon.sh` / `install_cinnamon_arch.sh` | Restores the Cinnamon desktop setup |
 | `install_configs.sh` | Older script: copies **everything** in `home/` into `$HOME` (including i3 configs) and installs oh-my-zsh + starship; works on both distros |
@@ -84,6 +84,43 @@ On Arch the Yaru icons (`yaru-icon-theme`) and Bibata cursors
 
 Run `install_shell.sh` first - the Super+Return keybinding and the Cinnamon
 "open terminal" action both point at alacritty.
+
+#### i3-style keybindings
+
+`cinnamon.dconf` mirrors the i3 config where Cinnamon has an equivalent, so the
+same keys work in both sessions:
+
+| Key | Does |
+| --- | --- |
+| `Super+Return` / `Super+Shift+Return` | alacritty + tmux / nemo |
+| `Super+d` / `Super+w` | `rofi -show run` / `rofi -show` |
+| `Super+1…9` / `Super+Shift+1…9` | switch to / move window to workspace |
+| `Super+Left/Right`, `Super+Ctrl+Left/Right`, `Super+Tab` | previous/next workspace |
+| `Super+Shift+Left/Right`, `Super+Up/Down` | tile window |
+| `Super+p` / `Super+Shift+p` | move window to the other monitor |
+| `Super+f` / `Super+Ctrl+space` | fullscreen / sticky |
+| `Super+Shift+q` / `Super+Escape` | close window / `xkill` |
+| `Super+b` | hide/show the panels (i3's `bar mode toggle`) |
+| `Print` / `Ctrl+Print` | `flameshot gui` / `flameshot full` |
+| `Super+Shift+x` / `Super+Ctrl+u` | cinnamon-settings / pavucontrol |
+| `Alt+Shift` (or `Super+space`) | switch between the pt and us(intl) layouts |
+
+The workspace bindings are listed twice, as `<Shift><Super>1` and
+`<Shift><Super>exclam`: the digit is matched by keycode and keeps working after
+a layout switch, while the shifted symbol is what Cinnamon's keyboard GUI
+writes. `Super+b` needs `cinnamon/toggle-panels.sh`, which the installers copy
+to `~/.local/bin/cinnamon-toggle-panels`.
+
+Muffin is a floating window manager, so the tiling half of i3 doesn't carry
+over: no gaps (muffin has no setting for them), no splits or stacked/tabbed
+layouts, and no focus-by-direction - Cinnamon's schema has no such keybinding.
+What you get instead is edge tiling, the tile HUD, `push-tile-*` on the Super
+arrows, the `gTile` extension for grid tiling, and `cinnamon-maximus`, which
+strips the titlebar off maximized windows.
+
+Don't port the i3 autostart lines: Cinnamon's panel applets already cover
+`nm-applet`, `blueman-applet`, `volumeicon` and friends, it starts its own
+polkit agent, and `numlock-state` in the dump replaces `numlockx on`.
 
 #### `cinnamon/adapt_to_machine.sh`
 

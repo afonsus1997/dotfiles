@@ -4,5 +4,6 @@
 applets vboxlauncher@mockturtl
 applets weather@mockturtl
 extensions cinnamon-maximus@fmete
+extensions gTile@shuairan
 themes Adara-Dark
 themes CBlack

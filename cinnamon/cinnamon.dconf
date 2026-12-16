@@ -5,7 +5,7 @@ alttab-switcher-style='icons'
 desktop-effects-on-dialogs=true
 desktop-effects-workspace=false
 enabled-applets=['panel1:center:0:menu@cinnamon.org:0', 'panel1:left:0:separator@cinnamon.org:1', 'panel1:right:8:systray@cinnamon.org:3', 'panel1:right:9:xapp-status@cinnamon.org:4', 'panel1:right:10:notifications@cinnamon.org:5', 'panel1:right:11:printers@cinnamon.org:6', 'panel1:right:12:removable-drives@cinnamon.org:7', 'panel1:right:13:keyboard@cinnamon.org:8', 'panel1:right:14:favorites@cinnamon.org:9', 'panel1:right:15:network@cinnamon.org:10', 'panel1:right:16:sound@cinnamon.org:11', 'panel1:right:17:power@cinnamon.org:12', 'panel1:right:18:calendar@cinnamon.org:13', 'panel1:right:19:cornerbar@cinnamon.org:14', 'panel1:left:1:workspace-switcher@cinnamon.org:15', 'panel1:right:6:weather@mockturtl:16', 'panel1:right:3:vboxlauncher@mockturtl:25', 'panel2:center:0:grouped-window-list@cinnamon.org:30', 'panel3:center:0:grouped-window-list@cinnamon.org:31']
-enabled-extensions=['cinnamon-maximus@fmete']
+enabled-extensions=['cinnamon-maximus@fmete', 'gTile@shuairan']
 hotcorner-layout=['expo:true:0', 'expo:true:0', 'scale:false:0', 'desktop:false:0']
 next-applet-id=32
 panel-edit-mode=false
@@ -38,7 +38,8 @@ delay=15
 image-source='xml:///usr/share/cinnamon-background-properties/linuxmint-wilma.xml'
 
 [desktop/input-sources]
-sources=[('xkb', 'us')]
+# Same pair as the i3 config's setxkbmap: pt first, us(intl) second.
+sources=[('xkb', 'pt'), ('xkb', 'us+intl')]
 
 [desktop/interface]
 cursor-blink-time=1200
@@ -50,7 +51,7 @@ text-scaling-factor=1.0
 toolkit-accessibility=false
 
 [desktop/keybindings]
-custom-list=['custom0', 'custom1', 'custom2', 'custom3']
+custom-list=['custom0', 'custom1', 'custom2', 'custom3', 'custom4', 'custom5', 'custom6', 'custom7', 'custom8', 'custom9']
 
 [desktop/keybindings/custom-keybindings/custom0]
 binding=['<Super>Return']
@@ -72,22 +73,70 @@ binding=['<Super>w']
 command='rofi -show'
 name='rofi2'
 
+[desktop/keybindings/custom-keybindings/custom4]
+binding=['Print']
+command='flameshot gui'
+name='flameshot'
+
+[desktop/keybindings/custom-keybindings/custom5]
+binding=['<Control>Print']
+command='flameshot full'
+name='flameshot full'
+
+[desktop/keybindings/custom-keybindings/custom6]
+binding=['<Super>Escape']
+command='xkill'
+name='xkill'
+
+[desktop/keybindings/custom-keybindings/custom7]
+binding=['<Shift><Super>x']
+command='cinnamon-settings'
+name='cinnamon-settings'
+
+[desktop/keybindings/custom-keybindings/custom8]
+binding=['<Super><Control>u']
+command='pavucontrol'
+name='pavucontrol'
+
+[desktop/keybindings/custom-keybindings/custom9]
+binding=['<Super>b']
+command='cinnamon-toggle-panels'
+name='toggle panels'
+
+[desktop/keybindings/media-keys]
+# Print and Ctrl+Print go to flameshot (custom4/custom5); Cinnamon's own
+# screenshot tool has to let go of them first. Shift/Alt+Print still work.
+screenshot=@as []
+screenshot-clip=@as []
+
 [desktop/keybindings/wm]
 close=['<Alt>F4', '<Shift><Super>q']
-# Shifted digits on the 'us' layout (see desktop/input-sources). Only
-# num-workspaces (9) exist, so the stock workspace-10 bindings are cleared
-# rather than left pointing at a workspace that isn't there.
+# i3's $mod+p moves to the next output. The stock bindings for these sit on
+# Shift+Super+Left/Right, where push-tile-left/right now live.
+move-to-monitor-left=['<Super>p']
+move-to-monitor-right=['<Super><Shift>p']
+switch-monitor=@as []
+# i3: $mod+f fullscreen, $mod+Ctrl+space sticky toggle
+toggle-fullscreen=['<Super>f']
+toggle-on-all-workspaces=['<Super><Control>space']
+# i3 switches layouts with Alt+Shift; Super+space is kept as a fallback in case
+# the modifier-only accelerator doesn't register.
+switch-input-source=['<Alt>Shift_L', '<Super>space']
+# Two forms each: the digit is matched by keycode and so survives switching
+# between the pt and us(intl) layouts, while the shifted symbol is what the
+# Cinnamon keyboard GUI writes. Only num-workspaces (9) exist, so the stock
+# workspace-10 bindings are cleared rather than left pointing at nothing.
 move-to-workspace-10=@as []
 switch-to-workspace-10=@as []
-move-to-workspace-1=['<Shift><Super>exclam']
-move-to-workspace-2=['<Shift><Super>at']
-move-to-workspace-3=['<Shift><Super>numbersign']
-move-to-workspace-4=['<Shift><Super>dollar']
-move-to-workspace-5=['<Shift><Super>percent']
-move-to-workspace-6=['<Shift><Super>asciicircum']
-move-to-workspace-7=['<Shift><Super>ampersand']
-move-to-workspace-8=['<Shift><Super>asterisk']
-move-to-workspace-9=['<Shift><Super>parenleft']
+move-to-workspace-1=['<Shift><Super>1', '<Shift><Super>exclam']
+move-to-workspace-2=['<Shift><Super>2', '<Shift><Super>at']
+move-to-workspace-3=['<Shift><Super>3', '<Shift><Super>numbersign']
+move-to-workspace-4=['<Shift><Super>4', '<Shift><Super>dollar']
+move-to-workspace-5=['<Shift><Super>5', '<Shift><Super>percent']
+move-to-workspace-6=['<Shift><Super>6', '<Shift><Super>asciicircum']
+move-to-workspace-7=['<Shift><Super>7', '<Shift><Super>ampersand']
+move-to-workspace-8=['<Shift><Super>8', '<Shift><Super>asterisk']
+move-to-workspace-9=['<Shift><Super>9', '<Shift><Super>parenleft']
 # Super+Left/Right switch workspaces, so tiling moves to Shift+Super+Left/Right
 # (Super+Up/Down keep their defaults).
 push-tile-left=['<Shift><Super>Left']
@@ -107,8 +156,9 @@ switch-to-workspace-9=['<Super>9']
 # (switch-to-workspace-down is cleared explicitly because dconf load only sets
 # the keys in this file, it doesn't reset the ones left out).
 switch-to-workspace-down=@as []
-switch-to-workspace-left=['<Super>Left']
-switch-to-workspace-right=['<Super>Right']
+# i3 has $mod+Ctrl+Left/Right and $mod+Tab / $mod+Shift+Tab for these too.
+switch-to-workspace-left=['<Super>Left', '<Super><Control>Left', '<Super><Shift>Tab']
+switch-to-workspace-right=['<Super>Right', '<Super><Control>Right', '<Super>Tab']
 switch-windows=['<Alt>Tab']
 switch-windows-backward=['<Shift><Alt>Tab']
 

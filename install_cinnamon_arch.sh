@@ -21,8 +21,10 @@ command -v cinnamon >/dev/null || { echo "Cinnamon isn't installed; aborting."; 
 ############# PACKAGES #############
 info "Installing packages (pacman) - this also upgrades the system"
 # rofi: used by the custom keybindings. nemo: the file manager the keybindings
-# open. gnome-calculator: what the calculator key launches.
-sudo pacman -Syu --needed --noconfirm curl unzip dconf rofi nemo gnome-calculator
+# open. gnome-calculator: what the calculator key launches. flameshot (Print),
+# xorg-xkill and pavucontrol back the i3-style keybindings in cinnamon.dconf.
+sudo pacman -Syu --needed --noconfirm curl unzip dconf rofi nemo gnome-calculator \
+  flameshot xorg-xkill pavucontrol
 
 # The themes the settings reference only live in the AUR. Use whatever helper is
 # around, otherwise build them with makepkg.
@@ -98,6 +100,11 @@ cp -r "$DOTFILES/home/.config/cinnamon/spices/." "$SPICES_CFG/"
 
 mkdir -p "$HOME/.icons/default"
 cp "$DOTFILES/home/.icons/default/index.theme" "$HOME/.icons/default/"
+
+# Super+b in cinnamon.dconf calls this (i3's "bar mode toggle")
+mkdir -p "$HOME/.local/bin"
+cp "$DOTFILES/cinnamon/toggle-panels.sh" "$HOME/.local/bin/cinnamon-toggle-panels"
+chmod +x "$HOME/.local/bin/cinnamon-toggle-panels"
 
 info "Loading Cinnamon settings (dconf)"
 mkdir -p "$BACKUP_DIR"
