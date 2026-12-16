@@ -126,16 +126,17 @@ source $ZSH/oh-my-zsh.sh
 ### MISC Configs
 
 
-# don't put duplicate lines or lines starting with space in the history.
-# See bash(1) for more options
-HISTCONTROL=ignoreboth
-
-# append to the history file, don't overwrite it
-# shopt -s histappend
-
-# for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+# History. HISTCONTROL and HISTFILESIZE used to be here; both are bash-only and
+# did nothing, while HISTSIZE=1000 capped the in-memory history well below
+# SAVEHIST, so older commands were dropped before they could be written out.
+# HISTSIZE must be >= SAVEHIST: it's the in-memory list the save is taken from.
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_IGNORE_ALL_DUPS   # a repeated command keeps only its newest entry
+setopt HIST_REDUCE_BLANKS
+setopt INC_APPEND_HISTORY     # write as you go, not just on exit
+# oh-my-zsh already sets: extended_history, hist_ignore_dups, hist_ignore_space,
+# hist_expire_dups_first, hist_verify, share_history.
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -145,8 +146,13 @@ HISTFILESIZE=2000
 # match all files and zero or more directories and subdirectories.
 #shopt -s globstar
 
-# make less more friendly for non-text input files, see lesspipe(1)
-[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+# make less more friendly for non-text input files, see lesspipe(1).
+# Debian calls it lesspipe, Arch lesspipe.sh and it needs LESSOPEN set by hand.
+if (( $+commands[lesspipe] )); then
+  eval "$(SHELL=/bin/sh lesspipe)"
+elif (( $+commands[lesspipe.sh] )); then
+  export LESSOPEN="|lesspipe.sh %s"
+fi
 
 # set variable identifying the chroot you work in (used in the prompt below)
 if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
@@ -207,7 +213,7 @@ lfcd () {
 
 function ranger-cd() {
     tempfile="$(mktemp -t tmp.XXXXXX)"
-    /usr/bin/ranger --choosedir="$tempfile" "${@:-$(pwd)}"
+    ranger --choosedir="$tempfile" "${@:-$(pwd)}"
     test -f "$tempfile" &&
     if [ "$(cat -- "$tempfile")" != "$(echo -n `pwd`)" ]; then
         cd -- "$(cat "$tempfile")"
@@ -218,9 +224,16 @@ function ranger-cd() {
 
 bindkey -s '^o' 'ranger-cd\n'
 
+# Time 10 interactive startups. GNU time is the `time` package on Arch and
+# isn't installed by default, so fall back to the zsh builtin.
 timezsh() {
-  shell=${1-$SHELL}
-  for i in $(seq 1 10); do /usr/bin/time $shell -i -c exit; done
+  local shell=${1-$SHELL}
+  if (( $+commands[time] )); then
+    for i in {1..10}; do command time "$shell" -i -c exit; done
+  else
+    local TIMEFMT='%E'
+    for i in {1..10}; do time "$shell" -i -c exit; done
+  fi
 }
 
 ### Helper Aliases
@@ -303,9 +316,17 @@ export LD_LIBRARY_PATH=$CAPSIM/LIBS
 
 #spinWorks stuff
 alias athena_login='sudo /home/armr/athena.sh amrm'
-alias ll='lsd -alF'
+
+# These four shadow real commands. The c-prefixed ones are the originals;
+# `command ls` / `\ls` also bypass any alias.
 alias ls='lsd'
-alias cat='batcat'
+alias ll='lsd -alF'
+# `la` and `l` are defined further up as `ls -A` / `ls -CF`; zsh expands that
+# `ls` through the alias above, so they end up as lsd. lsd has no -C (it's
+# multi-column already), which left `l` erroring out.
+alias l='lsd -F'
+# Arch names the binary bat, Debian batcat.
+(( $+commands[batcat] )) && alias cat='batcat' || alias cat='bat'
 alias ccat='/bin/cat'
 alias cd='z'
 alias ccd='/bin/cd'
@@ -319,7 +340,14 @@ alias weather='curl wttr.in/Lisbon'
 #use nvim as vim
 alias vim='nvim'
 alias nv='nvim'
-alias update='sudo apt update && sudo apt upgrade'
+# Whichever package manager this machine actually has.
+if (( $+commands[yay] )); then
+  alias update='yay -Syu'
+elif (( $+commands[pacman] )); then
+  alias update='sudo pacman -Syu'
+else
+  alias update='sudo apt update && sudo apt upgrade'
+fi
 alias cpg='rsync -avz --progress'
 alias make='remake'
 
