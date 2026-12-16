@@ -123,6 +123,11 @@ direnv allow     # once per .envrc, and again after every edit
 `tldr`/tealdeer, `tree`, `ncdu`, `trash-cli` (`trash-put` instead of `rm`),
 `pkgfile` (backs `command-not-found`; the db comes from `sudo pkgfile --update`).
 
+On the desktop side: `copyq` for clipboard history (autostarted from
+`home/.config/autostart/copyq.desktop`, tray icon, `copyq toggle` opens it),
+`fastfetch`, and the Nemo context-menu extensions - `nemo-preview` adds
+spacebar quick-look.
+
 ## Plugins
 
 oh-my-zsh: `git`, `zsh-autosuggestions`, `vscode`, `colored-man-pages`, `sudo`,

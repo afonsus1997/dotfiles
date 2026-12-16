@@ -66,6 +66,13 @@ layout switch, the shifted symbol is what Cinnamon's keyboard GUI writes.
 `~/.local/bin/cinnamon-toggle-panels`. Cinnamon's own screenshot bindings are
 cleared so `Print` reaches flameshot; `Shift+Print` and `Alt+Print` still work.
 
+## Clipboard history
+
+Cinnamon has none built in, so `copyq` is installed and autostarted (its tray
+icon opens the history; `copyq toggle` does it from a terminal or a keybinding).
+It replaces the `clipit` the i3 autostart used to call, which isn't packaged on
+Arch.
+
 ## Keyboard layouts
 
 `Alt+Shift` switches between `pt` and `us(intl)`, same as the i3 config's

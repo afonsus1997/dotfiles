@@ -136,7 +136,10 @@ else
 fi
 
 # alacritty.toml uses "Hack Nerd Font"
-if fc-list 2>/dev/null | grep -qi "Hack Nerd Font"; then
+# Note: no `grep -q` on a pipe here. grep -q exits at the first match, the
+# SIGPIPE fails fc-list, and `set -o pipefail` turns the whole check false - it
+# warned about a font that was installed all along.
+if fc-list : family 2>/dev/null | grep -i "Hack Nerd Font" >/dev/null; then
   echo "Hack Nerd Font already installed"
 else
   info "Installing Hack Nerd Font"

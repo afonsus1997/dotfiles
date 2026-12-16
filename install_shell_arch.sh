@@ -46,12 +46,18 @@ info "Installing packages (pacman) - this also upgrades the system"
 sudo pacman -Syu --needed --noconfirm \
   zsh git curl tmux xclip fzf bat zsh-syntax-highlighting zoxide lsd \
   starship alacritty ttf-hack-nerd fontconfig \
-  time direnv git-delta lazygit tree ncdu trash-cli tealdeer pkgfile
+  time direnv git-delta lazygit tree ncdu trash-cli pkgfile
 # time         GNU time; the timezsh() helper in .zshrc uses it when present
 # direnv       per-directory environments, hooked in .zshrc
 # git-delta    syntax-highlighted git diffs, wired up below
-# tealdeer     the `tldr` client; needs `tldr --update` once
 # pkgfile      backs the command-not-found zsh plugin
+
+# tealdeer is the fast tldr client, but it *conflicts* with the python `tldr`
+# package - with --noconfirm pacman answers no to the replacement prompt and the
+# whole transaction fails. So only reach for it if no client is installed yet.
+if ! command -v tldr >/dev/null; then
+  sudo pacman -S --needed --noconfirm tealdeer
+fi
 
 # Arch names the bat binary "bat"; .zshrc aliases cat to "batcat" (the Debian
 # name), so give it one.
@@ -76,8 +82,14 @@ if command -v pkgfile >/dev/null && [ -z "$(ls -A /var/cache/pkgfile 2>/dev/null
   info "Building the pkgfile database (command-not-found)"
   sudo pkgfile --update || warn "pkgfile --update failed; command-not-found won't suggest packages"
 fi
-if command -v tldr >/dev/null && [ ! -d "$HOME/.cache/tealdeer" ]; then
-  tldr --update >/dev/null 2>&1 || warn "tldr --update failed"
+# Both clients need their page cache built once, but only tealdeer spells it
+# --update (the python client uses --update_cache).
+if command -v tldr >/dev/null; then
+  if tldr --version 2>/dev/null | grep -qi tealdeer; then
+    [ -d "$HOME/.cache/tealdeer" ] || tldr --update >/dev/null 2>&1 || warn "tldr --update failed"
+  else
+    tldr --update_cache >/dev/null 2>&1 || true
+  fi
 fi
 
 # delta is only worth installing if git is told to use it. Left alone if the
@@ -143,7 +155,11 @@ info "Installing tmux plugins"
 info "Setting up alacritty"
 # alacritty.toml uses "Hack Nerd Font", installed above from ttf-hack-nerd.
 fc-cache -f >/dev/null 2>&1 || true
-fc-list 2>/dev/null | grep -qi "Hack Nerd Font" || warn "Hack Nerd Font not found by fontconfig"
+# Note: no `grep -q` on a pipe here. grep -q exits at the first match, the
+# SIGPIPE fails fc-list, and `set -o pipefail` turns the whole check false - it
+# warned about a font that was installed all along.
+fc-list : family 2>/dev/null | grep -i "Hack Nerd Font" >/dev/null \
+  || warn "Hack Nerd Font not found by fontconfig"
 
 install_file "$SRC/.config/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
 # alacritty.toml imports ~/.config/alacritty/themes/themes/hyper.toml

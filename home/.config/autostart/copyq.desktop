@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CopyQ
+Comment=Clipboard manager - keeps a searchable history of what you copy
+Exec=copyq
+Icon=copyq
+Terminal=false
+X-GNOME-Autostart-enabled=true
+NoDisplay=false

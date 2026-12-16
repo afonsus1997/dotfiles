@@ -377,7 +377,7 @@ exec --no-startup-id pa-applet
 
 # Utilities
 exec --no-startup-id variety
-exec --no-startup-id clipit
+exec --no-startup-id copyq
 exec --no-startup-id conky -c ~/.config/i3/system-overview
 exec --no-startup-id conky -c ~/.config/i3/system-shortcuts
 
