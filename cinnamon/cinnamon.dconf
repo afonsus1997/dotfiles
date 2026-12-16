@@ -111,10 +111,10 @@ screenshot-clip=@as []
 
 [desktop/keybindings/wm]
 close=['<Alt>F4', '<Shift><Super>q']
-# i3's $mod+p moves to the next output. The stock bindings for these sit on
-# Shift+Super+Left/Right, where push-tile-left/right now live.
-move-to-monitor-left=['<Super>p']
-move-to-monitor-right=['<Super><Shift>p']
+# i3's $mod+p moves to the next output; Shift+Super+Left/Right are the stock
+# Cinnamon bindings (and what Windows uses), so both are kept.
+move-to-monitor-left=['<Super>p', '<Super><Shift>Left']
+move-to-monitor-right=['<Super><Shift>p', '<Super><Shift>Right']
 switch-monitor=@as []
 # i3: $mod+f fullscreen, $mod+Ctrl+space sticky toggle
 toggle-fullscreen=['<Super>f']
@@ -137,10 +137,14 @@ move-to-workspace-6=['<Shift><Super>6', '<Shift><Super>asciicircum']
 move-to-workspace-7=['<Shift><Super>7', '<Shift><Super>ampersand']
 move-to-workspace-8=['<Shift><Super>8', '<Shift><Super>asterisk']
 move-to-workspace-9=['<Shift><Super>9', '<Shift><Super>parenleft']
-# Super+Left/Right switch workspaces, so tiling moves to Shift+Super+Left/Right
-# (Super+Up/Down keep their defaults).
-push-tile-left=['<Shift><Super>Left']
-push-tile-right=['<Shift><Super>Right']
+# Windows-style snapping on the Super arrows: left/right half, and - because
+# muffin's tile-maximize is on - Super+Up maximizes instead of tiling the top
+# half, Super+Down unmaximizes it again. This takes Super+Left/Right away from
+# switch-to-workspace-left/right, which keep their Ctrl and Tab forms below.
+push-tile-left=['<Super>Left']
+push-tile-right=['<Super>Right']
+push-tile-up=['<Super>Up']
+push-tile-down=['<Super>Down']
 # <Super>d is rofi
 show-desktop=@as []
 switch-to-workspace-1=['<Super>1']
@@ -156,9 +160,10 @@ switch-to-workspace-9=['<Super>9']
 # (switch-to-workspace-down is cleared explicitly because dconf load only sets
 # the keys in this file, it doesn't reset the ones left out).
 switch-to-workspace-down=@as []
-# i3 has $mod+Ctrl+Left/Right and $mod+Tab / $mod+Shift+Tab for these too.
-switch-to-workspace-left=['<Super>Left', '<Super><Control>Left', '<Super><Shift>Tab']
-switch-to-workspace-right=['<Super>Right', '<Super><Control>Right', '<Super>Tab']
+# The plain Super+Left/Right forms went to push-tile-left/right; i3's
+# $mod+Ctrl+Left/Right and $mod+Tab / $mod+Shift+Tab still switch workspaces.
+switch-to-workspace-left=['<Super><Control>Left', '<Super><Shift>Tab']
+switch-to-workspace-right=['<Super><Control>Right', '<Super>Tab']
 switch-windows=['<Alt>Tab']
 switch-windows-backward=['<Shift><Alt>Tab']
 

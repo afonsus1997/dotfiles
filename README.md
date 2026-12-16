@@ -95,9 +95,10 @@ same keys work in both sessions:
 | `Super+Return` / `Super+Shift+Return` | alacritty + tmux / nemo |
 | `Super+d` / `Super+w` | `rofi -show run` / `rofi -show` |
 | `Super+1…9` / `Super+Shift+1…9` | switch to / move window to workspace |
-| `Super+Left/Right`, `Super+Ctrl+Left/Right`, `Super+Tab` | previous/next workspace |
-| `Super+Shift+Left/Right`, `Super+Up/Down` | tile window |
-| `Super+p` / `Super+Shift+p` | move window to the other monitor |
+| `Super+Left/Right` | snap window to the left/right half |
+| `Super+Up` / `Super+Down` | maximize / unmaximize (or snap to the bottom half) |
+| `Super+Ctrl+Left/Right`, `Super+Tab` / `Super+Shift+Tab` | previous/next workspace |
+| `Super+p` / `Super+Shift+p`, `Super+Shift+Left/Right` | move window to the other monitor |
 | `Super+f` / `Super+Ctrl+space` | fullscreen / sticky |
 | `Super+Shift+q` / `Super+Escape` | close window / `xkill` |
 | `Super+b` | hide/show the panels (i3's `bar mode toggle`) |
@@ -114,9 +115,12 @@ to `~/.local/bin/cinnamon-toggle-panels`.
 Muffin is a floating window manager, so the tiling half of i3 doesn't carry
 over: no gaps (muffin has no setting for them), no splits or stacked/tabbed
 layouts, and no focus-by-direction - Cinnamon's schema has no such keybinding.
-What you get instead is edge tiling, the tile HUD, `push-tile-*` on the Super
-arrows, the `gTile` extension for grid tiling, and `cinnamon-maximus`, which
-strips the titlebar off maximized windows.
+What you get instead is edge tiling, the tile HUD, Windows-style snapping on
+the Super arrows, the `gTile` extension for grid tiling, and `cinnamon-maximus`,
+which strips the titlebar off maximized windows. Snapping is `push-tile-*`, and
+because `tile-maximize` is on under `[muffin]`, `Super+Up` maximizes rather than
+tiling the top half. That costs the plain `Super+Left/Right` workspace switch -
+i3's `$mod+Ctrl+Left/Right` and `$mod+Tab` forms are still there.
 
 Don't port the i3 autostart lines: Cinnamon's panel applets already cover
 `nm-applet`, `blueman-applet`, `volumeicon` and friends, it starts its own
@@ -191,11 +195,12 @@ with `sudo pacman -S cinnamon` first.
 `.zshrc`. The current one only runs `xset` when `$DISPLAY` is set. Re-run
 `./install_shell.sh` to pick it up.
 
-**Super+Left/Right, Shift+Alt+Tab or Super+Shift+6 do nothing.** You're on an
-older `cinnamon.dconf`. Cinnamon arranges workspaces in a single row, so
-`switch-to-workspace-up`/`down` are no-ops - the keys are
-`switch-to-workspace-left`/`right`; `<Super>Right` used to sit on
-`switch-windows-backward`, which took `<Shift><Alt>Tab`'s place; and
+**Super+Left/Right switch workspaces instead of snapping, or Shift+Alt+Tab or
+Super+Shift+6 do nothing.** You're on an older `cinnamon.dconf`. The Super
+arrows are `push-tile-*` now, with workspace switching left on
+`<Super><Control>Left`/`Right` and `<Super>Tab`; Cinnamon arranges workspaces in
+a single row, so `switch-to-workspace-up`/`down` are no-ops; `<Super>Right` used
+to sit on `switch-windows-backward`, which took `<Shift><Alt>Tab`'s place; and
 `move-to-workspace-6` used `dead_circumflex`, which isn't on the `us` layout
 (`Shift+6` is `asciicircum`). Re-run `./install_cinnamon.sh`.
 
