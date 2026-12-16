@@ -9,7 +9,7 @@ from upstream defaults - so if a key is listed here, it's bound here.
 | [i3.md](i3.md) | `home/.config/i3/config` - focus/move, layouts, modes, workspace groups |
 | [zsh.md](zsh.md) | `home/.zshrc` - keys, aliases, functions, starship prompt, plugin load order |
 | [tmux.md](tmux.md) | `home/.tmux.conf` - the `Ctrl+k` prefix and the Alt bindings |
-| [alacritty.md](alacritty.md) | `home/.config/alacritty/alacritty.toml`, plus the kitty and WezTerm configs |
+| [kitty.md](kitty.md) | `home/.config/kitty/kitty.conf` - the terminal `Super+Return` opens, plus the alacritty and WezTerm configs |
 
 Installing any of it is in the [top-level README](../README.md).
 
@@ -31,7 +31,7 @@ Installing any of it is in the [top-level README](../README.md).
 
 | Key | Does |
 | --- | --- |
-| `Super+Return` / `Super+Shift+Return` | alacritty + tmux / nemo |
+| `Super+Return` / `Super+Shift+Return` | kitty + tmux / nemo |
 | `Super+d` / `Super+w` | `rofi -show run` / `rofi -show` |
 | `Super+1…9` / `Super+Shift+1…9` | switch to / move window to workspace |
 | `Super+f` / `Super+Ctrl+space` | fullscreen / sticky |

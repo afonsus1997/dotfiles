@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Installs zsh + oh-my-zsh (with the AM theme and plugins), starship, tmux
-# (with TPM and its plugins), alacritty (with Hack Nerd Font and themes), then copies the configs from this repo into $HOME.
+# (with TPM and its plugins), kitty and alacritty (with Hack Nerd Font and
+# themes), then copies the configs from this repo into $HOME.
 # Safe to re-run: existing installs are skipped, existing configs are backed up.
 set -euo pipefail
 
@@ -39,7 +40,7 @@ clone_or_update() {
 ############# PACKAGES #############
 info "Installing packages (apt)"
 sudo apt update
-sudo apt install -y zsh git curl tmux xclip fzf bat zsh-syntax-highlighting \
+sudo apt install -y zsh git curl tmux xclip fzf bat zsh-syntax-highlighting kitty \
   time direnv git-delta tree ncdu trash-cli
 # Same extras as install_shell_arch.sh. git-delta is only in apt on newer
 # releases; lazygit and tealdeer aren't packaged at all, hence the fallbacks.
@@ -132,7 +133,13 @@ clone_or_update https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 info "Installing tmux plugins"
 "$HOME/.tmux/plugins/tpm/bin/install_plugins" || warn "TPM install failed; press prefix (Ctrl+k) + I inside tmux"
 
-############# ALACRITTY #############
+############# TERMINALS #############
+# kitty is what Super+Return opens: it implements the graphics protocol that
+# yazi needs for image previews, which alacritty does not. alacritty stays
+# installed and configured as a fallback.
+info "Setting up kitty"
+install_file "$SRC/.config/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+
 info "Setting up alacritty"
 if command -v alacritty >/dev/null; then
   echo "alacritty already installed ($(alacritty --version))"

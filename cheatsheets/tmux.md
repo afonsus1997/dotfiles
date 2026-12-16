@@ -86,7 +86,9 @@ and italics through to programs - tmux can't work that out by itself because
 `alacritty.toml` sets `TERM=xterm-256color`. Scrollback is 50k lines (the
 default 2k runs out inside one build log), `focus-events` are on for editors,
 and `set-clipboard on` means a copy inside tmux reaches the system clipboard
-even over SSH.
+even over SSH. `allow-passthrough on` lets a program talk directly to the
+terminal underneath tmux - without it tmux swallows kitty's graphics protocol
+and yazi's image previews come out blank.
 
 ## Plugins (tpm)
 

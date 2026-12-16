@@ -132,15 +132,10 @@ direnv allow     # once per .envrc, and again after every edit
 `yazi` with `7zip`/`ffmpeg`/`poppler` behind its archive, video and PDF previews.
 
 Yazi's *image* previews need a terminal that implements an inline image
-protocol. Alacritty implements none - not Kitty's graphics protocol, not Sixel -
-so images show as nothing. `chafa` gives a blocky ASCII fallback that works
-anywhere; the real fix is a terminal that supports the protocol, e.g. the kitty
-config in this repo. Either way, because `Super+Return` starts tmux, tmux has to
-be told to let the escape sequences through:
-
-```tmux
-set -g allow-passthrough on
-```
+protocol, which is why `Super+Return` opens [kitty](kitty.md) rather than
+alacritty - alacritty implements none at all. They also need tmux's
+`allow-passthrough on`, since everything runs inside tmux. Both are set up; in a
+terminal without the protocol, install `chafa` for a blocky ASCII fallback.
 
 On the desktop side: `copyq` for clipboard history (autostarted from
 `home/.config/autostart/copyq.desktop`, tray icon, `copyq toggle` opens it),

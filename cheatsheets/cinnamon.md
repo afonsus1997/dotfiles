@@ -53,7 +53,7 @@ layout switch, the shifted symbol is what Cinnamon's keyboard GUI writes.
 
 | Key | Runs |
 | --- | --- |
-| `Super+Return` | `alacritty -e tmux` |
+| `Super+Return` | `kitty -e tmux` |
 | `Super+Shift+Return` | `nemo` |
 | `Super+d` | `rofi -show run` |
 | `Super+w` | `rofi -show` (window switcher) |

@@ -216,9 +216,9 @@ mode "$mode_gaps_outer" {
 # Primary launchers
 bindsym $mod+d exec --no-startup-id rofi -show run
 bindsym $mod+w exec rofi -show
-#bindsym $mod+Return exec kitty -e 'tmux';focus
+#bindsym $mod+Return exec alacritty -e 'tmux';focus
 #bindsym $mod+Return exec wezterm -e 'tmux';focus
-bindsym $mod+Return exec --no-startup-id alacritty -e 'tmux';focus
+bindsym $mod+Return exec --no-startup-id kitty -e 'tmux';focus
 #bindsym control+mod1+t exec --no-startup-id gnome-terminal; focus
 
 # Alternative launchers

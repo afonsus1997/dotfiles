@@ -25,8 +25,9 @@ quit-time-delay=60
 [desktop/applications/calculator]
 exec='gnome-calculator'
 
+# The terminal Cinnamon hands to "Open in Terminal" and friends.
 [desktop/applications/terminal]
-exec='alacritty'
+exec='kitty'
 exec-arg='-e'
 
 [desktop/background]
@@ -55,8 +56,8 @@ custom-list=['custom0', 'custom1', 'custom2', 'custom3', 'custom4', 'custom5', '
 
 [desktop/keybindings/custom-keybindings/custom0]
 binding=['<Super>Return']
-command="alacritty -e 'tmux'"
-name='alacritty'
+command="kitty -e 'tmux'"
+name='kitty'
 
 [desktop/keybindings/custom-keybindings/custom1]
 binding=['<Super>d']

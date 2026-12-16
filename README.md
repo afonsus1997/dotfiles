@@ -1,7 +1,7 @@
 # dotfiles
 
 My shell, terminal and desktop configs (zsh + oh-my-zsh, starship, tmux,
-alacritty, i3, Cinnamon), plus scripts to install them on a fresh Ubuntu /
+kitty, i3, Cinnamon), plus scripts to install them on a fresh Ubuntu /
 Linux Mint or Arch machine.
 
 Every installer comes in two flavours: the plain name is the Debian/Ubuntu
@@ -25,7 +25,7 @@ they overwrite is backed up to `~/.dotfiles_backup/<timestamp>/`.
 Keybindings and aliases are in [`cheatsheets/`](cheatsheets/) - one page each
 for [Cinnamon](cheatsheets/cinnamon.md), [i3](cheatsheets/i3.md),
 [zsh](cheatsheets/zsh.md), [tmux](cheatsheets/tmux.md) and
-[Alacritty](cheatsheets/alacritty.md).
+[kitty](cheatsheets/kitty.md).
 
 ## What's in here
 
@@ -48,7 +48,7 @@ for [Cinnamon](cheatsheets/cinnamon.md), [i3](cheatsheets/i3.md),
 Installs and configures:
 
 - **Packages:** zsh, git, curl, tmux, xclip, fzf, bat, zsh-syntax-highlighting, zoxide, lsd
-  (`apt` on Ubuntu, `pacman` on Arch - where starship, alacritty and the Nerd
+  (`apt` on Ubuntu, `pacman` on Arch - where starship, the terminals and the Nerd
   Font come from the repos too, so nothing is fetched with `curl | sh`)
 - **oh-my-zsh** (unattended), with the `AM` theme from this repo
 - **zsh plugins:** zsh-autosuggestions (`~/.oh-my-zsh/custom/plugins/`) and
@@ -56,7 +56,7 @@ Installs and configures:
 - **`~/.zshrc`** from this repo
 - **starship** prompt + `~/.config/starship.toml`
 - **tmux** config + TPM and its plugins (prefix is `Ctrl+k`)
-- **alacritty** + Hack Nerd Font + alacritty-theme
+- **kitty** (what `Super+Return` opens) and **alacritty** + Hack Nerd Font + alacritty-theme
 - Sets zsh as your default shell
 
 Needs `sudo`. It works over SSH on headless machines too; the alacritty/font
@@ -89,7 +89,7 @@ On Arch the Yaru icons (`yaru-icon-theme`) and Bibata cursors
 `git clone` + `makepkg -si` (which needs `base-devel`).
 
 Run `install_shell.sh` first - the Super+Return keybinding and the Cinnamon
-"open terminal" action both point at alacritty.
+"open terminal" action both point at kitty.
 
 #### i3-style keybindings
 
@@ -98,7 +98,7 @@ same keys work in both sessions:
 
 | Key | Does |
 | --- | --- |
-| `Super+Return` / `Super+Shift+Return` | alacritty + tmux / nemo |
+| `Super+Return` / `Super+Shift+Return` | kitty + tmux / nemo |
 | `Super+d` / `Super+w` | `rofi -show run` / `rofi -show` |
 | `Super+1…9` / `Super+Shift+1…9` | switch to / move window to workspace |
 | `Super+Left/Right` | snap window to the left/right half |
