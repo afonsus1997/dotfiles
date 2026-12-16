@@ -81,7 +81,12 @@ plugins=(git zsh-autosuggestions vscode colored-man-pages)
 
 # zsh-syntax-highlighting must load before zsh-autocomplete, or it warns about
 # unhandled ZLE widgets (recent-paths, history-search-menu)
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Debian/Ubuntu and Arch package it in different places
+for _zsh_hl in /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+               /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [ -f "$_zsh_hl" ] && source "$_zsh_hl" && break
+done
+unset _zsh_hl
 # zsh-autocomplete must load before oh-my-zsh runs compinit
 source $ZSH/others/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 

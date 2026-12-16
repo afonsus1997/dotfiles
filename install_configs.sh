@@ -36,5 +36,9 @@ echo "Installing zsh"
 curl -sS https://starship.rs/install.sh | sh
 #starship config already copied
 
+# Debian/Ubuntu call the bat binary "batcat", Arch calls it "bat"; .zshrc
+# expects both names to work.
 mkdir -p ~/.local/bin
-ln -s /usr/bin/batcat ~/.local/bin/bat
+command -v batcat >/dev/null && [ ! -e ~/.local/bin/bat ] && ln -s "$(command -v batcat)" ~/.local/bin/bat
+command -v bat >/dev/null && [ ! -e ~/.local/bin/batcat ] && ln -s "$(command -v bat)" ~/.local/bin/batcat
+exit 0
