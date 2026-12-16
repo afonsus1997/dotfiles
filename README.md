@@ -22,11 +22,17 @@ Then log out and back in (or run `exec zsh`).
 Both are safe to re-run: things already installed are skipped and any config
 they overwrite is backed up to `~/.dotfiles_backup/<timestamp>/`.
 
+Keybindings and aliases are in [`cheatsheets/`](cheatsheets/) - one page each
+for [Cinnamon](cheatsheets/cinnamon.md), [i3](cheatsheets/i3.md),
+[zsh](cheatsheets/zsh.md), [tmux](cheatsheets/tmux.md) and
+[Alacritty](cheatsheets/alacritty.md).
+
 ## What's in here
 
 | Path | What it is |
 | --- | --- |
 | `home/` | Files that get copied into `$HOME` (`.zshrc`, `.tmux.conf`, `.wezterm.lua`, `.config/…`, the `AM` oh-my-zsh theme) |
+| `cheatsheets/` | Keybinding and alias reference for each tool, written from these configs |
 | `cinnamon/` | Cinnamon settings (`cinnamon.dconf`, `nemo.dconf`), the list of applets/extensions/themes to download (`spices.txt`), `adapt_to_machine.sh` and `toggle-panels.sh` |
 | `install_shell.sh` / `install_shell_arch.sh` | Main installer for the shell/terminal setup (see below) |
 | `install_cinnamon.sh` / `install_cinnamon_arch.sh` | Restores the Cinnamon desktop setup |
