@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Warn before RAM runs out, so you can close something yourself while the
+# desktop still responds. Never kills anything.
+#
+#   warning:  RAM available < 10% and swap free < 25%   (normal popup, fades)
+#   critical: RAM available <  5% and swap free < 10%   (stays until dismissed)
+#
+# Not spammy:
+#   - one popup at a time: each new one replaces the last instead of stacking
+#   - notifies when the level rises; the same level is repeated at most every
+#     REPEAT seconds (10 min)
+#   - hysteresis: after a warning it only re-arms once RAM is back above the
+#     warning threshold + 5 points, so hovering around the line doesn't re-fire
+#
+# Thresholds can be overridden from the environment (MEMWARN_RAM_WARN etc.),
+# which is also how to test it.
+set -u
+
+RAM_WARN=${MEMWARN_RAM_WARN:-10}
+SWAP_WARN=${MEMWARN_SWAP_WARN:-25}
+RAM_CRIT=${MEMWARN_RAM_CRIT:-5}
+SWAP_CRIT=${MEMWARN_SWAP_CRIT:-10}
+REARM_MARGIN=${MEMWARN_REARM_MARGIN:-5}
+INTERVAL=${MEMWARN_INTERVAL:-3}
+REPEAT=${MEMWARN_REPEAT:-600}
+
+notified_level=0   # highest level announced since memory last recovered
+last_time=0
+notif_id=0
+
+top_procs() {
+  # Top 5 apps by resident memory, summed over their processes.
+  ps -eo rss=,comm= | awk '{a[$2]+=$1} END {for (k in a) printf "%.1f GiB  %s\n", a[k]/1048576, k}' \
+    | sort -rn | head -5
+}
+
+while :; do
+  read -r mt ma st sf < <(awk '
+    /^MemTotal:/ {mt=$2} /^MemAvailable:/ {ma=$2}
+    /^SwapTotal:/ {st=$2} /^SwapFree:/ {sf=$2}
+    END {print mt, ma, st, sf}' /proc/meminfo)
+  ram=$(( ma * 100 / mt ))
+  swap=$(( st > 0 ? sf * 100 / st : 0 ))
+
+  level=0
+  (( ram < RAM_WARN && swap < SWAP_WARN )) && level=1
+  (( ram < RAM_CRIT && swap < SWAP_CRIT )) && level=2
+
+  now=$(date +%s)
+
+  # Recovered with margin: re-arm.
+  if (( level == 0 && ram >= RAM_WARN + REARM_MARGIN )); then
+    notified_level=0
+  fi
+
+  if (( level > 0 )) && { (( level > notified_level )) || (( now - last_time >= REPEAT )); }; then
+    if (( level == 2 )); then
+      title="Memory almost gone - close something now"
+      urgency=critical expire=0
+    else
+      title="Memory running low"
+      urgency=normal expire=15000
+    fi
+    notif_id=$(notify-send -p -r "$notif_id" -u "$urgency" -t "$expire" \
+      -a "Memory" -i dialog-warning "$title" \
+      "RAM free: ${ram}%   swap free: ${swap}%
+
+$(top_procs)
+
+Frozen? Alt+PrtSc+F kills the biggest process." || echo 0)
+    (( level > notified_level )) && notified_level=$level
+    last_time=$now
+  fi
+
+  sleep "$INTERVAL"
+done

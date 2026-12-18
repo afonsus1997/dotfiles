@@ -1,0 +1,10 @@
+[Unit]
+Description=Warn before RAM runs out (never kills anything)
+
+[Service]
+ExecStart=%h/.local/bin/mem-warn
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
