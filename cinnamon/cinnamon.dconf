@@ -1,23 +1,24 @@
 [/]
 alttab-minimized-aware=false
-alttab-switcher-delay=100
-alttab-switcher-style='icons'
+alttab-switcher-delay=0
+alttab-switcher-style='icons+thumbnails'
 desktop-effects-on-dialogs=true
-desktop-effects-workspace=false
-enabled-applets=['panel1:center:0:menu@cinnamon.org:0', 'panel1:left:0:separator@cinnamon.org:1', 'panel1:right:8:systray@cinnamon.org:3', 'panel1:right:9:xapp-status@cinnamon.org:4', 'panel1:right:10:notifications@cinnamon.org:5', 'panel1:right:11:printers@cinnamon.org:6', 'panel1:right:12:removable-drives@cinnamon.org:7', 'panel1:right:13:keyboard@cinnamon.org:8', 'panel1:right:14:favorites@cinnamon.org:9', 'panel1:right:15:network@cinnamon.org:10', 'panel1:right:16:sound@cinnamon.org:11', 'panel1:right:17:power@cinnamon.org:12', 'panel1:right:18:calendar@cinnamon.org:13', 'panel1:right:19:cornerbar@cinnamon.org:14', 'panel1:left:1:workspace-switcher@cinnamon.org:15', 'panel1:right:6:weather@mockturtl:16', 'panel1:right:3:vboxlauncher@mockturtl:25', 'panel2:center:0:grouped-window-list@cinnamon.org:30', 'panel3:center:0:grouped-window-list@cinnamon.org:31']
+desktop-effects-workspace=true
+enabled-applets=['panel1:center:0:menu@cinnamon.org:0', 'panel1:left:0:separator@cinnamon.org:1', 'panel1:right:4:systray@cinnamon.org:3', 'panel1:right:5:xapp-status@cinnamon.org:4', 'panel1:right:6:notifications@cinnamon.org:5', 'panel1:right:9:keyboard@cinnamon.org:8', 'panel1:right:10:favorites@cinnamon.org:9', 'panel1:right:11:network@cinnamon.org:10', 'panel1:right:12:sound@cinnamon.org:11', 'panel1:right:13:power@cinnamon.org:12', 'panel1:right:14:calendar@cinnamon.org:13', 'panel1:right:15:cornerbar@cinnamon.org:14', 'panel1:left:1:workspace-switcher@cinnamon.org:15', 'panel1:right:3:weather@mockturtl:16', 'panel2:center:0:CassiaWindowList@klangman:47', 'panel4:center:0:CassiaWindowList@klangman:48', 'panel1:right:2:multicore-sys-monitor@ccadeptic23:49', 'panel6:left:0:CassiaWindowList@klangman:50']
 enabled-extensions=['cinnamon-maximus@fmete', 'gTile@shuairan']
 hotcorner-layout=['expo:true:0', 'expo:true:0', 'scale:false:0', 'desktop:false:0']
-next-applet-id=32
+next-applet-id=51
 panel-edit-mode=false
-panel-zone-icon-sizes='[{"panelId":1,"left":0,"center":0,"right":24},{"left":0,"center":0,"right":0,"panelId":2},{"left":0,"center":0,"right":0,"panelId":3}]'
-panel-zone-symbolic-icon-sizes='[{"panelId": 1, "left": 28, "center": 28, "right": 16}, {"left": 28, "center": 28, "right": 28, "panelId": 2}, {"left": 28, "center": 28, "right": 28, "panelId": 3}]'
-panel-zone-text-sizes='[{"panelId":1,"left":0,"center":0,"right":0},{"left":0,"center":0,"right":0,"panelId":2},{"left":0,"center":0,"right":0,"panelId":3}]'
-panels-autohide=['1:false', '2:false', '3:false']
-panels-enabled=['1:0:bottom', '2:0:top', '3:1:left']
-panels-height=['1:27', '2:25', '3:25']
-panels-hide-delay=['1:0', '2:0', '3:0']
-panels-show-delay=['1:0', '2:0', '3:0']
+panel-zone-icon-sizes='[{"panelId":1,"left":0,"center":0,"right":24},{"left":0,"center":0,"right":0,"panelId":4},{"left":0,"center":0,"right":0,"panelId":2},{"left":0,"center":0,"right":0,"panelId":6}]'
+panel-zone-symbolic-icon-sizes='[{"panelId":1,"left":28,"center":28,"right":16},{"left":28,"center":28,"right":28,"panelId":4},{"left":28,"center":28,"right":28,"panelId":2},{"left":28,"center":28,"right":28,"panelId":6}]'
+panel-zone-text-sizes='[{"panelId":1,"left":0,"center":0,"right":0},{"left":0,"center":0,"right":0,"panelId":4},{"left":0,"center":0,"right":0,"panelId":2},{"left":0,"center":0,"right":0,"panelId":6}]'
+panels-autohide=['1:false', '2:false', '3:false', '4:false', '5:false', '6:false']
+panels-enabled=['1:0:bottom', '2:0:top', '4:2:top', '6:1:top']
+panels-height=['1:27', '2:25', '3:25', '4:25', '5:40', '6:40']
+panels-hide-delay=['1:0', '2:0', '3:0', '4:0', '5:0', '6:0']
+panels-show-delay=['1:0', '2:0', '3:0', '4:0', '5:0', '6:0']
 window-effect-speed=2
+desktop-effects-sizechange-time=80
 
 [cinnamon-session]
 quit-time-delay=60
@@ -32,11 +33,11 @@ exec-arg='-e'
 
 [desktop/background]
 picture-options='zoom'
-picture-uri='file:///usr/share/backgrounds/linuxmint-wilma/aksenapati_snow_mountain.jpg'
+picture-uri='file:///usr/share/backgrounds/linuxmint-wilma/aksenapati_blanket.jpg'
 
 [desktop/background/slideshow]
 delay=15
-image-source='xml:///usr/share/cinnamon-background-properties/linuxmint-wilma.xml'
+image-source='xml:///usr/share/cinnamon-background-properties/linuxmint-wallpapers.xml'
 
 [desktop/input-sources]
 # Same pair as the i3 config's setxkbmap: pt first, us(intl) second.
@@ -46,8 +47,8 @@ sources=[('xkb', 'pt'), ('xkb', 'us+intl')]
 cursor-blink-time=1200
 cursor-size=24
 cursor-theme='Bibata-Original-Classic'
-gtk-theme='CBlack'
-icon-theme='Yaru'
+gtk-theme='Mint-Y-Dark-Aqua'
+icon-theme='Papirus-Dark'
 text-scaling-factor=1.0
 toolkit-accessibility=false
 
@@ -197,6 +198,7 @@ event-sounds=false
 button-layout=':close'
 min-window-opacity=30
 num-workspaces=9
+theme='Mint-Y-Dark-Aqua'
 
 [gestures]
 swipe-down-2='PUSH_TILE_DOWN::end'
@@ -232,4 +234,4 @@ numlock-state='on'
 buttons-have-icons=true
 
 [theme]
-name='Adara-Dark'
+name='Mint-Y-Dark-Aqua'
